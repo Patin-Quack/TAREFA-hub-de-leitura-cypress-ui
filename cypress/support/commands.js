@@ -26,9 +26,11 @@
 
 // Comando para cadastrar usuário
 Cypress.Commands.add('cadastrarUsuario', (nome, email, senha) => {
-  cy.get('#name').type(nome)       // ajuste o seletor se no HTML for diferente
-  cy.get('#email').type(email)     // ex: input[name="email"]
-  cy.get('#password').type(senha)  // ex: input[name="password"]
+  cy.get('#name').type(nome)
+  cy.get('#email').type(email)
+  cy.get('#password').type(senha)
+  cy.get('#confirm-password').type(senha)
+  cy.get('input[type="checkbox"]').first().check({ force: true })
   cy.get('button[type="submit"]').click()
 })
 
