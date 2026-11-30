@@ -23,3 +23,18 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+// Comando para cadastrar usuário
+Cypress.Commands.add('cadastrarUsuario', (nome, email, senha) => {
+  cy.get('#name').type(nome)       // ajuste o seletor se no HTML for diferente
+  cy.get('#email').type(email)     // ex: input[name="email"]
+  cy.get('#password').type(senha)  // ex: input[name="password"]
+  cy.get('button[type="submit"]').click()
+})
+
+// Comando para fazer login
+Cypress.Commands.add('fazerLogin', (email, senha) => {
+  cy.get('#email').type(email)
+  cy.get('#password').type(senha)
+  cy.get('button[type="submit"]').click()
+})

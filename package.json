@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Patin-Quack/TAREFA-hub-de-leitura-cypress-ui#readme",
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "cypress": "^16.4.0"
   },
   "dependencies": {
